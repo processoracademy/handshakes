@@ -28,7 +28,7 @@
             inherit system;
             config.allowUnfree = true;
           };
-          inherit (inputs.moppkgs.packages.${system}) slang-server naturaldocs;
+          inherit (inputs.moppkgs.packages.${system}) naturaldocs;
           inherit (inputs.fusesoc-flake.legacyPackages.${system}) fusesocCores fusesocTools;
 
           coreSet = fusesocTools.mkCoreSet [
@@ -85,7 +85,7 @@
             packages = [
               pkgs.fusesoc
               pkgs.verible
-              slang-server
+              pkgs.slang-server
             ];
             shellHook = ''
               export OBJCACHE=ccache
